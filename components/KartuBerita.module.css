@@ -1,0 +1,28 @@
+.kartu {
+          display: grid;
+          align-content: start;
+          gap: 0.5rem;
+          height: 100%;
+          padding: 1.25rem;
+          background: var(--putih);
+          border: 2px solid var(--hitam);
+          border-top: 6px solid var(--merah-bata);
+        }
+        
+        .tanggal {
+          color: var(--merah-bata);
+          font-size: 0.9rem;
+          font-weight: 700;
+        }
+        
+        .judul {
+          color: var(--merah-tua);
+          font-size: 1.5rem;
+        }
+
+/* Foto menempel ke tepi kartu */
+.foto {
+  margin: -1.25rem -1.25rem 0.25rem;
+}
+
+

@@ -1,0 +1,104 @@
+.bagian {
+          background: var(--merah-tua);
+          color: var(--putih);
+        }
+        
+        .isi {
+          max-width: var(--lebar-maks);
+          margin: 0 auto;
+          padding: 2.5rem 1rem;
+        }
+        
+        .kepala {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          margin-bottom: 1.25rem;
+        }
+        
+        .judul {
+          font-size: clamp(1.75rem, 6vw, 2.5rem);
+        }
+        
+        .tombol {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 48px;
+          padding: 0 1.5rem;
+          background: var(--putih);
+          color: var(--hitam);
+          font-family: var(--font-judul), system-ui, sans-serif;
+          font-size: 1.25rem;
+          font-weight: 800;
+          text-transform: uppercase;
+          transition: background 0.2s;
+        }
+        
+        .tombol:hover {
+          background: var(--emas);
+        }
+        
+        .tombol:focus-visible {
+          outline: 3px solid var(--putih);
+          outline-offset: 3px;
+        }
+        
+        @media (max-width: 479px) {
+          .tombol {
+            width: 100%;
+          }
+        }
+        
+        .daftar {
+          margin-bottom: 1rem;
+        }
+        
+        .kartu {
+          display: grid;
+          align-content: start;
+          gap: 0.35rem;
+          padding: 1rem 1.1rem 1.1rem;
+          background: var(--putih);
+          color: var(--hitam);
+          border-left: 6px solid var(--emas);
+        }
+        
+        .jenis {
+          justify-self: start;
+          padding: 0.1rem 0.6rem;
+          background: var(--krem);
+          color: var(--merah-tua);
+          font-size: 0.875rem;
+          font-weight: 700;
+        }
+        
+        .lawan {
+          color: var(--merah-tua);
+          font-size: 1.75rem;
+        }
+        
+        .lokasi {
+          font-weight: 700;
+        }
+        
+        .kosong {
+          margin-bottom: 1rem;
+        }
+        
+        .catatan {
+          color: var(--krem);
+          font-size: 0.95rem;
+        }
+
+/* Foto menempel ke tepi kartu */
+.foto {
+  margin: -1rem -1.1rem 0.5rem;
+}
+
+/* Foto menempel ke tepi kartu */
+.foto {
+  margin: -1rem -1.1rem 0.5rem;
+}
