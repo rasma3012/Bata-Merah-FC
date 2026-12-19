@@ -1,0 +1,239 @@
+.kartu {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #dedad5;
+  border-top: 4px solid var(--merah-bata);
+  border-radius: 3px;
+  background: #ffffff;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.intro {
+  margin: 0.5rem 0 1.25rem;
+  color: #555;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.form input,
+.form select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 0.75rem;
+  border: 1px solid #ccc4ba;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #222;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.form select {
+  cursor: pointer;
+}
+
+/* Perbaikan field tanggal yang oversize di Safari iOS */
+@supports (-webkit-touch-callout: none) {
+  .form input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .form input[type="date"]::-webkit-date-and-time-value {
+    margin: 0;
+    min-height: 1.2em;
+    text-align: center;
+  }
+}
+
+.penuh,
+.tombol {
+  grid-column: 1 / -1;
+}
+
+.tombol {
+  min-height: 48px;
+  border: 0;
+  border-radius: 5px;
+  color: white;
+  background: var(--merah-bata);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.notifikasi {
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  color: #8b1d1d;
+  background: #fbe3e3;
+}
+
+.catatan {
+  margin-top: 1rem;
+  color: #666;
+  font-size: 0.92rem;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+@media (max-width: 560px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .penuh,
+  .tombol {
+    grid-column: auto;
+  }
+}
+
+/* Pesan validasi Smart Input */
+.fieldError {
+  display: block;
+  margin-top: 0.25rem;
+  color: #b42318;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.form input:focus,
+.form select:focus {
+  outline: 2px solid var(--merah-bata);
+  outline-offset: 2px;
+}
+
+.form input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.tombol:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* HEADER CLASSIC FOOTBALL CLUB */
+
+.headerBooking {
+  margin-bottom: 1rem;
+}
+
+.identitasKlub {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logoWrapper {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoKlub {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.identitasText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.namaKlub {
+  margin: 0;
+  color: #64251c;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.labelKlub {
+  color: #82766a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.garisHeader {
+  width: 100%;
+  height: 1px;
+  background: #ded5ca;
+  margin: 12px 0;
+}
+
+.judulHeader {
+  margin: 0;
+  color: #352820;
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+
+.headerBooking .intro {
+  margin: 6px 0 0;
+  color: #746b63;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+  .logoWrapper {
+    width: 40px;
+    height: 40px;
+  }
+
+  .namaKlub {
+    font-size: 15px;
+  }
+
+  .labelKlub {
+    font-size: 9px;
+  }
+
+  .judulHeader {
+    font-size: 25px;
+  }
+
+  .headerBooking .intro {
+    font-size: 13px;
+  }
+
+  .garisHeader {
+    margin: 10px 0;
+  }
+}

@@ -21,6 +21,10 @@ const menuLain = [
 
 export default function Navbar() {
   const pathname = usePathname();
+
+  // Sembunyikan navbar pada seluruh halaman admin
+  if (pathname.startsWith("/admin")) return null;
+
   const [menuBuka, setMenuBuka] = useState(false);
   const [dropdownBuka, setDropdownBuka] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -95,7 +99,9 @@ export default function Navbar() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className={`${styles.tautan} ${pathname === item.href ? styles.aktif : ""}`}
+                className={`${styles.tautan} ${
+                  pathname === item.href ? styles.aktif : ""
+                }`}
                 onClick={tutupSemua}
               >
                 {item.label}
@@ -106,20 +112,26 @@ export default function Navbar() {
           <li className={styles.tentang} ref={tentangRef}>
             <button
               type="button"
-              className={`${styles.tautan} ${diTentangKlub ? styles.aktif : ""}`}
+              className={`${styles.tautan} ${
+                diTentangKlub ? styles.aktif : ""
+              }`}
               aria-expanded={dropdownBuka}
               onClick={() => setDropdownBuka(!dropdownBuka)}
             >
               Tentang Klub <span aria-hidden="true">▾</span>
             </button>
             <ul
-              className={`${styles.submenu} ${dropdownBuka ? styles.terbuka : ""}`}
+              className={`${styles.submenu} ${
+                dropdownBuka ? styles.terbuka : ""
+              }`}
             >
               {tentangKlub.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`${styles.tautan} ${pathname === item.href ? styles.aktif : ""}`}
+                    className={`${styles.tautan} ${
+                      pathname === item.href ? styles.aktif : ""
+                    }`}
                     onClick={tutupSemua}
                   >
                     {item.label}

@@ -7,7 +7,7 @@
           position: relative;
           overflow: hidden;
           width: 100%;
-          aspect-ratio: var(--rasio);
+          aspect-ratio: 16 / 9;
           max-height: calc(100svh - 77px);
           min-height: 42vw;
           container-type: inline-size; 

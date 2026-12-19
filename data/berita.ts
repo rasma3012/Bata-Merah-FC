@@ -3,7 +3,7 @@ export type Berita = {
           tanggal: string; // format TAHUN-BULAN-TANGGAL, contoh "2026-12-12"
           judul: string;
           ringkasan: string; // 1-2 kalimat
-          foto?: string; // contoh: "/images/berita/latihan.jpg"
+          foto?: string | null;
         };
         
         // DATA CONTOH. Ganti dengan berita asli.

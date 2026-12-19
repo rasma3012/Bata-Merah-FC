@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { klub } from "@/data/klub";
 import styles from "./Footer.module.css";
 
@@ -11,7 +14,7 @@ function Daftar({ judul, data }: { judul: string; data: Tautan[] }) {
     <div>
       <h2 className={styles.judul}>{judul}</h2>
       {terisi.length === 0 ? (
-        <p>Segera diisi.</p>
+        <p>IG : Bata Merah FC</p>
       ) : (
         <ul className={styles.daftar}>
           {terisi.map((item) => (
@@ -33,6 +36,11 @@ function Daftar({ judul, data }: { judul: string; data: Tautan[] }) {
 }
 
 export default function Footer() {
+  const pathname = usePathname();
+
+  // Sembunyikan footer pada halaman admin
+  if (pathname.startsWith("/admin")) return null;
+
   return (
     <footer className={styles.footer}>
       <div className={styles.isi}>

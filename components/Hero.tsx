@@ -1,128 +1,155 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, type CSSProperties } from "react";
-import foto1 from "@/public/images/foto-tim-1.jpg";
-import foto2 from "@/public/images/foto-tim-2.jpg";
-import foto3 from "@/public/images/foto-tim-3.jpg";
+import { useCallback, useEffect, useRef } from "react";
 import { klub } from "@/data/klub";
 import styles from "./Hero.module.css";
 
-// Daftar foto slider. "posisi" mengatur bagian foto yang dipertahankan
-// di layar lebar: angka kedua 0% = bagian atas, 100% = bagian bawah.
-const daftarFoto = [
+type FotoSlider = {
+  id: number | string;
+  foto: string;
+  alt: string;
+  posisi?: string | null;
+};
+
+const fotoDefault: FotoSlider[] = [
   {
-    src: foto1,
-    alt: "Foto bersama tim Bata Merah FC di lapangan",
+    id: "default-1",
+    foto: "/images/foto-tim-1.jpg",
+    alt: "Foto tim Bata Merah FC",
     posisi: "50% 30%",
   },
   {
-    src: foto2,
-    alt: "Tim Bata Merah FC berfoto bersama piala",
+    id: "default-2",
+    foto: "/images/foto-tim-2.jpg",
+    alt: "Bata Merah FC bersama piala",
     posisi: "50% 45%",
   },
   {
-    src: foto3,
-    alt: "Tim Bata Merah FC dengan piala dan bendera klub",
+    id: "default-3",
+    foto: "/images/foto-tim-3.jpg",
+    alt: "Tim Bata Merah FC",
     posisi: "50% 55%",
   },
 ];
 
-const JEDA = 5000; // 5 detik
+export default function Hero({ slides }: { slides: FotoSlider[] }) {
+  const daftarFoto = slides.length ? slides : fotoDefault;
 
-function kurangiGerak() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-export default function Hero() {
   const relRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | undefined>(undefined);
+  const snapRef = useRef<number | undefined>(undefined);
 
-  // Bentuk foto (lebar dibagi tinggi), dipakai CSS untuk mengatur bingkai.
-  const bingkai = {
-    "--rasio": foto1.width / foto1.height,
-  } as CSSProperties;
-
-  // arah: 1 = foto berikutnya, -1 = foto sebelumnya
-  const geser = useCallback((arah: number) => {
-    const rel = relRef.current;
-    if (!rel) return;
-    const sekarang = Math.round(rel.scrollLeft / rel.clientWidth);
-    const tujuan = (sekarang + arah + daftarFoto.length) % daftarFoto.length;
-    rel.scrollTo({
-      left: tujuan * rel.clientWidth,
-      behavior: kurangiGerak() ? "auto" : "smooth",
-    });
+  // Safari/WebKit: scrollTo lewat kode sering dibatalkan oleh scroll-snap.
+  // Snap dimatikan sementara selama pergeseran, lalu dinyalakan lagi
+  // setelah geseran berhenti.
+  const pulihkanSnap = useCallback(() => {
+    window.clearTimeout(snapRef.current);
+    snapRef.current = window.setTimeout(() => {
+      if (relRef.current) relRef.current.style.scrollSnapType = "";
+    }, 400);
   }, []);
+
+  const geser = useCallback(
+    (arah: number) => {
+      const rel = relRef.current;
+      if (!rel) return;
+
+      const sekarang = Math.round(rel.scrollLeft / rel.clientWidth);
+      const tujuan = (sekarang + arah + daftarFoto.length) % daftarFoto.length;
+
+      rel.style.scrollSnapType = "none";
+      pulihkanSnap();
+
+      rel.scrollTo({
+        left: tujuan * rel.clientWidth,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
+    },
+    [daftarFoto.length, pulihkanSnap]
+  );
 
   const berhentiTimer = useCallback(() => {
     window.clearTimeout(timerRef.current);
   }, []);
 
-  // Hitung ulang 5 detik setiap kali foto bergeser
   const mulaiTimer = useCallback(() => {
     berhentiTimer();
-    if (kurangiGerak()) return;
-    timerRef.current = window.setTimeout(() => geser(1), JEDA);
-  }, [geser, berhentiTimer]);
+
+    if (daftarFoto.length < 2) {
+      return;
+    }
+
+    timerRef.current = window.setTimeout(() => geser(1), 5000);
+  }, [daftarFoto.length, geser, berhentiTimer]);
 
   useEffect(() => {
     mulaiTimer();
     return berhentiTimer;
   }, [mulaiTimer, berhentiTimer]);
 
+  // iOS Safari hanya menjalankan :active jika ada listener touchstart di <body>.
+  // Dibutuhkan agar animasi zoom pada kartu bekerja saat disentuh di HP.
+  useEffect(() => {
+    const noop = () => {};
+    document.body.addEventListener("touchstart", noop, { passive: true });
+    return () => document.body.removeEventListener("touchstart", noop);
+  }, []);
+
   return (
-    <section className={styles.hero} aria-labelledby="judul-hero">
-      <div className={styles.bingkai} style={bingkai}>
+    <section className={styles.hero}>
+      <div className={styles.bingkai}>
         <div
           ref={relRef}
           className={styles.rel}
-          onScroll={mulaiTimer}
+          onScroll={() => {
+            mulaiTimer();
+            if (relRef.current?.style.scrollSnapType === "none") pulihkanSnap();
+          }}
           onTouchStart={berhentiTimer}
           onTouchEnd={mulaiTimer}
           onTouchCancel={mulaiTimer}
         >
-          {daftarFoto.map((foto, i) => (
-            <div key={foto.alt} className={styles.slide}>
+          {daftarFoto.map((foto, index) => (
+            <div className={styles.slide} key={foto.id}>
               <Image
-                src={foto.src}
+                src={foto.foto}
                 alt={foto.alt}
-                sizes="100vw"
                 fill
-                preload={i === 0}
-                loading={i === 0 ? undefined : "eager"}
+                sizes="100vw"
+                preload={index === 0}
                 className={styles.foto}
-                style={{ objectPosition: foto.posisi }}
+                style={{
+                  objectPosition: foto.posisi || "50% 50%",
+                }}
               />
             </div>
           ))}
         </div>
 
-        <button
-          type="button"
-          className={`${styles.panah} ${styles.kiri}`}
-          aria-label="Foto sebelumnya"
-          onClick={() => geser(-1)}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          className={`${styles.panah} ${styles.kanan}`}
-          aria-label="Foto berikutnya"
-          onClick={() => geser(1)}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+        {daftarFoto.length > 1 && (
+          <>
+            <button
+              className={`${styles.panah} ${styles.kiri}`}
+              aria-label="Foto sebelumnya"
+              onClick={() => geser(-1)}
+            >
+              ‹
+            </button>
+            <button
+              className={`${styles.panah} ${styles.kanan}`}
+              aria-label="Foto berikutnya"
+              onClick={() => geser(1)}
+            >
+              ›
+            </button>
+          </>
+        )}
 
         <div className={styles.teks}>
-          <h1 id="judul-hero" className={styles.nama}>
-            {klub.nama}
-          </h1>
+          <h1 className={styles.nama}>{klub.nama}</h1>
           <p className={styles.keterangan}>Tim futsal dan mini soccer</p>
         </div>
       </div>

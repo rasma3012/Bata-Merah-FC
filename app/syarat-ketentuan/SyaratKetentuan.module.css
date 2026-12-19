@@ -1,0 +1,98 @@
+.halaman {
+  width: 100%;
+  max-width: var(--lebar-maks);
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+/* Kartu putih bergaris atas merah, selaras dengan halaman Booking */
+.kartu {
+  width: min(100%, 860px);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid #dedad5;
+  border-top: 4px solid var(--merah-bata);
+  border-radius: 3px;
+  background: var(--putih);
+}
+
+.label {
+  margin-bottom: 0.25rem;
+  color: var(--merah-bata);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.judul {
+  margin-bottom: 1rem;
+  color: var(--merah-tua);
+  font-size: clamp(2.25rem, 9vw, 3.5rem);
+  font-weight: 800;
+}
+
+.pembuka {
+  color: #555;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.garis {
+  height: 1px;
+  margin: 1.5rem 0;
+  border: 0;
+  background: #ded5ca;
+}
+
+.bagian + .bagian {
+  margin-top: 1.75rem;
+}
+
+/* Garis emas di kiri, sama seperti kartu jadwal di Beranda */
+.subjudul {
+  margin-bottom: 0.75rem;
+  padding-left: 0.7rem;
+  border-left: 4px solid var(--emas);
+  color: var(--merah-tua);
+  font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+  font-weight: 700;
+}
+
+.daftar {
+  padding-left: 1.25rem;
+  list-style: disc;
+  color: #444;
+  line-height: 1.7;
+}
+
+.daftar li {
+  margin-bottom: 0.5rem;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.daftar li:last-child {
+  margin-bottom: 0;
+}
+
+.daftar li::marker {
+  color: var(--merah-bata);
+}
+
+.penutup {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #ded5ca;
+  color: #555;
+}
+
+.penutup a {
+  color: var(--merah-bata);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.penutup a:hover {
+  color: var(--merah-tua);
+}
